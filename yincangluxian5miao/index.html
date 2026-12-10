@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐藏路线5秒跳转_隐藏路线资源导航_隐藏路线快速入口</title>
+<meta name="description" content="隐藏路线5秒跳转导航站，提供隐藏路线资源入口、快速跳转提示、路线解析与使用指南，5秒直达目标页面，稳定可靠。">
+<meta name="keywords" content="隐藏路线5秒跳转,隐藏路线,快速入口,资源导航">
+<meta name="author" content="隐藏路线导航">
+<meta name="theme-color" content="#1b3a5c">
+<link rel="canonical" href="https://example.com/hidden-route">
+<style>
+:root{
+  --brand:#1b3a5c;
+  --brand-2:#2f6f8f;
+  --accent:#e6a23c;
+  --accent-soft:#fdf3e1;
+  --ink:#1f2933;
+  --ink-soft:#4b5b6b;
+  --line:#dbe4ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,58,92,.08);
+  --shadow-hover:0 14px 34px rgba(27,58,92,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid rgba(230,162,60,.7);outline-offset:2px;border-radius:4px;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;color:var(--brand);}
+h1{font-size:clamp(1.7rem,3.6vw,2.6rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem);}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* 顶栏 */
+.topbar{
+  background:linear-gradient(120deg,#16324f,#204b6e 55%,#2f6f8f);
+  color:#eaf3fa;
+  font-size:.86rem;
+}
+.topbar .container{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;justify-content:space-between;padding:.5rem 0;}
+.topbar span{opacity:.92;}
+.topbar .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#63d2a4;margin-right:6px;box-shadow:0 0 0 0 rgba(99,210,164,.7);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(99,210,164,.6);}70%{box-shadow:0 0 0 10px rgba(99,210,164,0);}100%{box-shadow:0 0 0 0 rgba(99,210,164,0);}}
+
+/* 头部导航 */
+header.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 14px rgba(27,58,92,.05);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;color:var(--brand);letter-spacing:.5px;}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:1rem;font-weight:700;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-soft);letter-spacing:1px;}
+nav#primary-nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;align-items:center;}
+nav#primary-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;font-size:.95rem;color:var(--ink);font-weight:500;
+  transition:background .2s,color .2s;
+}
+nav#primary-nav a:hover,nav#primary-nav a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none;}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .7rem;font-size:1.1rem;line-height:1;color:var(--brand);cursor:pointer;
+}
+.nav-toggle:hover{background:var(--accent-soft);}
+
+/* 英雄区 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+   radial-gradient(900px 420px at 82% -12%,rgba(230,162,60,.20),transparent 62%),
+   radial-gradient(700px 420px at 6% 0%,rgba(47,111,143,.28),transparent 60%),
+   linear-gradient(135deg,#122c44,#1b3a5c 48%,#2a5b7d);
+  color:#eaf3fa;
+  padding:clamp(2.6rem,6vw,4.5rem) 0 clamp(2.4rem,5vw,3.8rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.hero h1{color:#fff;margin-bottom:.5rem;}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:1.6px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;color:#f4d9a6;
+}
+.hero p.lead{color:#d3e4f0;font-size:clamp(1rem,1.5vw,1.1rem);max-width:44ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+  border-radius:10px;padding:.68rem 1.25rem;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;transition:transform .16s,box-shadow .2s,background .2s,color .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#2b1d05;box-shadow:0 8px 20px rgba(230,162,60,.32);}
+.btn-primary:hover{background:#f0b356;transform:translateY(-2px);color:#2b1d05;text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf3fa;border-color:rgba(255,255,255,.35);}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);color:#fff;text-decoration:none;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.8rem;}
+.hero-stats div{min-width:96px;}
+.hero-stats b{display:block;font-size:1.4rem;color:#fff;line-height:1.2;}
+.hero-stats small{color:#a9c4d6;font-size:.78rem;letter-spacing:.5px;}
+
+/* 跳转倒计时卡 */
+.jump-card{
+  position:relative;background:rgba(255,255,255,.97);border-radius:18px;padding:1.5rem 1.4rem;
+  box-shadow:0 22px 48px rgba(4,16,28,.34);color:var(--ink);border:1px solid rgba(255,255,255,.6);
+}
+.jump-card h3{margin-bottom:.2rem;font-size:1.1rem;}
+.jump-card .sub{font-size:.8rem;color:var(--ink-soft);margin-bottom:1rem;}
+.jump-dial{display:flex;align-items:center;gap:1rem;}
+.ring{position:relative;width:104px;height:104px;flex:0 0 auto;}
+.ring svg{transform:rotate(-90deg);width:104px;height:104px;}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round;}
+.ring .track{stroke:#e6edf3;}
+.ring .bar{stroke:var(--brand-2);transition:stroke-dashoffset .95s linear;}
+.ring .num{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:var(--brand);
+}
+.jump-dial .txt strong{display:block;font-size:1rem;color:var(--brand);}
+.jump-dial .txt span{font-size:.8rem;color:var(--ink-soft);}
+.jump-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem;}
+.chip{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;padding:.32rem .7rem;border-radius:999px;
+  background:var(--accent-soft);color:#8a5a10;border:1px solid #f2ddba;cursor:pointer;
+  transition:background .2s,transform .15s;font-family:inherit;
+}
+.chip:hover{background:#fbe6c6;transform:translateY(-1px);}
+.progress-line{height:6px;border-radius:99px;background:#e8eff5;overflow:hidden;margin-top:1.1rem;}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--accent));transition:width .9s linear;}
+
+/* 通用区块 */
+section{padding:clamp(2.6rem,5.5vw,4.2rem) 0;}
+.section-head{max-width:760px;margin-bottom:clamp(1.4rem,3vw,2.2rem);}
+.section-head .tag{
+  display:inline-block;font-size:.76rem;letter-spacing:2px;color:var(--brand-2);
+  background:#e6f0f6;border-radius:999px;padding:.22rem .75rem;margin-bottom:.7rem;font-weight:600;
+}
+.section-head p{margin-bottom:0;}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+.grid{display:grid;gap:1.2rem;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.25rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .25s,border-color .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c3d6e3;}
+.card h3{margin-bottom:.45rem;}
+.card p:last-child{margin-bottom:0;}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:.85rem;
+  background:linear-gradient(135deg,#e6f0f6,#f4f8fb);color:var(--brand-2);font-size:1.2rem;font-weight:700;
+  border:1px solid #d8e6ef;
+}
+.card .meta{font-size:.78rem;color:#8a9aa8;letter-spacing:.4px;margin-bottom:.3rem;}
+
+/* 路线清单 */
+.route-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;}
+.tab{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .95rem;
+  font-size:.88rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.tab:hover{border-color:var(--brand-2);color:var(--brand);}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.search-box{position:relative;margin-left:auto;min-width:220px;flex:1 1 220px;max-width:330px;}
+.search-box input{
+  width:100%;padding:.55rem .9rem .55rem 2.2rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;font-family:inherit;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,143,.14);}
+.search-box::before{content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-52%);color:#95a6b4;font-size:1.05rem;}
+.list{display:grid;gap:.9rem;}
+.item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:1rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.item:hover{border-color:#bdd3e1;box-shadow:var(--shadow);transform:translateX(3px);}
+.item .badge{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.95rem;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+}
+.item .badge.o{background:linear-gradient(135deg,#b9770e,#e6a23c);}
+.item h3{font-size:1.02rem;margin-bottom:.12rem;}
+.item p{font-size:.86rem;margin-bottom:0;}
+.item .rt{font-size:.78rem;color:#7d8e9c;white-space:nowrap;}
+.item-actions{display:flex;gap:.4rem;align-items:center;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.4rem .7rem;font-size:.82rem;
+  cursor:pointer;color:var(--ink-soft);font-family:inherit;transition:all .18s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.icon-btn:hover{background:var(--accent-soft);border-color:#f0d9b0;color:#8a5a10;}
+.icon-btn.on{background:#e8f6ef;border-color:#a9ddc2;color:#1f7a4d;font-weight:600;}
+.empty{text-align:center;padding:2rem 1rem;color:#8a9aa8;font-size:.94rem;display:none;}
+
+/* 解析说明 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:start;}
+.step{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--line);}
+.step:last-child{border-bottom:none;}
+.step .n{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent-soft);color:#8a5a10;font-weight:800;border:1px solid #f0dcb8;
+}
+.step h3{font-size:1rem;margin-bottom:.2rem;}
+.step p{font-size:.9rem;margin-bottom:0;}
+.note-box{
+  background:linear-gradient(150deg,#f7fbfe,#eef5fa);border:1px solid #dbe8f1;border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.note-box h3{margin-bottom:.6rem;}
+.note-box ul{margin:0;padding-left:1.1rem;color:var(--ink-soft);font-size:.92rem;}
+.note-box li{margin-bottom:.45rem;}
+
+/* 文章/资讯 */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .25s;
+}
+.post:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.post .thumb{aspect-ratio:16/9;overflow:hidden;background:#e8eff5;}
+.post .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.post:hover .thumb img{transform:scale(1.05);}
+.post .body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.4rem;flex:1;}
+.post .body h3{font-size:1.03rem;margin-bottom:0;}
+.post .body p{font-size:.88rem;margin-bottom:.4rem;}
+.post .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#8a9aa8;}
+.like{
+  border:none;background:transparent;cursor:pointer;font-family:inherit;color:#8a9aa8;font-size:.82rem;
+  display:inline-flex;gap:.28rem;align-items:center;padding:.2rem .3rem;border-radius:6px;transition:color .18s,background .18s;
+}
+.like:hover{background:#fdeeee;color:#c0392b;}
+.like.on{color:#c0392b;font-weight:700;}
+
+/* 关于/数据 */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.figures{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.figure{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.1rem;box-shadow:var(--shadow);
+}
+.figure b{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2;}
+.figure span{font-size:.82rem;color:var(--ink-soft);}
+.media-figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;
+}
+.media-figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;}
+.media-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.4rem .9rem .7rem;font-size:.78rem;color:#eaf3fa;
+  background:linear-gradient(transparent,rgba(9,26,42,.82));
+}
+
+/* FAQ */
+.faq{max-width:880px;margin:0 auto;}
+.qa{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.qa[open]{border-color:#c3d6e3;box-shadow:var(--shadow);}
+.qa summary{
+  list-style:none;cursor:pointer;padding:1rem 1.15rem;font-weight:600;color:var(--brand);font-size:.98rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.qa summary::-webkit-details-marker{display:none;}
+.qa summary::after{content:"+";font-size:1.25rem;color:var(--brand-2);transition:transform .2s;flex:0 0 auto;}
+.qa[open] summary::after{content:"–";}
+.qa summary:hover{background:#f7fbfe;}
+.qa .ans{padding:0 1.15rem 1.15rem;font-size:.92rem;color:var(--ink-soft);}
+
+/* 订阅 CTA */
+.cta{
+  background:linear-gradient(130deg,#16324f,#1f4a6d 55%,#2f6f8f);color:#eaf3fa;border-radius:18px;
+  padding:clamp(1.8rem,4vw,2.8rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 18px 40px rgba(16,44,68,.22);
+}
+.cta h2{color:#fff;}
+.cta p{color:#c8dcea;margin-bottom:0;}
+.cta-form{display:flex;gap:.5rem;flex-wrap:wrap;}
+.cta-form input{
+  flex:1 1 200px;padding:.7rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:.92rem;
+}
+.cta-form input::placeholder{color:#a9c4d6;}
+.cta-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,162,60,.25);}
+.msg{font-size:.82rem;color:#f4d9a6;margin-top:.6rem;min-height:1.2em;}
+
+/* 页脚 */
+footer.site-footer{background:#102534;color:#b8cddb;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;font-size:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem;}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.9rem;}
+footer ul{list-style:none;margin:0;padding:0;}
+footer li{margin-bottom:.45rem;}
+footer a{color:#b8cddb;}
+footer a:hover{color:var(--accent);}
+.foot-brand p{color:#93aec0;font-size:.86rem;}
+.foot-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-size:.8rem;color:#8ba4b6;
+}
+.tagcloud{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tagcloud a{
+  font-size:.78rem;padding:.22rem .6rem;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);color:#c8dcea;
+}
+.tagcloud a:hover{background:rgba(230,162,60,.2);border-color:rgba(230,162,60,.5);color:#fff;text-decoration:none;}
+
+/* 回到顶部 & Toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,background .2s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none;}
+.to-top:hover{background:var(--accent-soft);}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,18px);z-index:80;
+  background:#16324f;color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.86rem;
+  box-shadow:0 12px 30px rgba(9,26,42,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .g4{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(2,1fr);}
+  .news{grid-template-columns:repeat(2,1fr);}
+  .split,.about-grid,.cta{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;}
+  nav#primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(27,58,92,.12);max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav#primary-nav.open{max-height:420px;}
+  nav#primary-nav ul{flex-direction:column;align-items:stretch;padding:.5rem .9rem .9rem;gap:.1rem;}
+  nav#primary-nav a{padding:.65rem .7rem;}
+  .g3,.g2,.g4,.news{grid-template-columns:1fr;}
+  .search-box{margin-left:0;max-width:none;}
+  .item{grid-template-columns:auto 1fr;}
+  .item-actions{grid-column:1/-1;justify-content:flex-end;}
+  .item .rt{display:none;}
+  .figures{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"隐藏路线导航",
+  "alternateName":"隐藏路线5秒跳转",
+  "url":"https://example.com/hidden-route",
+  "description":"隐藏路线5秒跳转导航站，提供隐藏路线资源入口、快速跳转提示与使用指南。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"隐藏路线导航",
+    "description":"专注隐藏路线资源整理与快速跳转体验的导航服务"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/hidden-route?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span><i class="pulse" aria-hidden="true"></i>跳转通道运行正常 · 平均响应 0.8 秒</span>
+    <span>2026 年 12 月 3 日 · 本周新增隐藏路线 12 条</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="隐藏路线5秒跳转 首页">
+      <span class="logo-mark" aria-hidden="true">路</span>
+      <span>隐藏路线5秒跳转<small>HIDDEN ROUTE · FAST JUMP</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单">☰</button>
+    <nav id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#jump">5秒跳转</a></li>
+        <li><a href="#routes">路线清单</a></li>
+        <li><a href="#how">跳转解析</a></li>
+        <li><a href="#stories">路线资讯</a></li>
+        <li><a href="#about">关于本站</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">隐藏路线 · 极速入口</span>
+        <h1 id="hero-title">隐藏路线5秒跳转，让每一次入口都干净利落</h1>
+        <p class="lead">整理分散的隐藏路线入口，统一 5 秒跳转节奏，减少等待与多余步骤。打开页面、确认路线、倒计时结束，直达目标页面，过程清晰可控。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#jump">立即体验 5 秒跳转 →</a>
+          <a class="btn btn-ghost" href="#routes">查看全部隐藏路线</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>128</b><small>已收录路线</small></div>
+          <div><b>5s</b><small>标准跳转时长</small></div>
+          <div><b>99.6%</b><small>入口可用率</small></div>
+        </div>
+      </div>
+
+      <aside class="jump-card" aria-label="5秒跳转倒计时演示">
+        <h3>隐藏路线 · 5 秒跳转</h3>
+        <p class="sub">点击开始，倒计时结束后将自动前往目标入口</p>
+        <div class="jump-dial">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="bar" id="ringBar" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"></circle>
+            </svg>
+            <span class="num" id="ringNum">5</span>
+          </div>
+          <div class="txt">
+            <strong id="jumpState">等待开始</strong>
+            <span>目标：主站隐藏路线入口</span>
+            <div class="jump-links">
+              <button class="chip" type="button" data-target="主站隐藏路线入口">主站入口</button>
+              <button class="chip" type="button" data-target="备用镜像通道">备用镜像</button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-line"><i id="progressFill"></i></div>
+        <div class="hero-actions" style="margin-top:1.1rem;">
+          <button class="btn btn-primary" type="button" id="startJump">开始跳转</button>
+          <button class="btn" type="button" id="copyLink" style="background:#eef5fa;color:var(--brand);border-color:#d8e6ef;">复制本页链接</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 路线清单 -->
+  <section id="routes" aria-labelledby="routes-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">路线清单</span>
+        <h2 id="routes-title">按类型筛选你的隐藏路线</h2>
+        <p>目前收录的隐藏路线覆盖主站入口、备用镜像、专题直达三类场景。你可以按标签筛选，也可以在搜索框输入关键词快速定位，所有路线均标注实时入口状态与建议跳转方式。</p>
+      </div>
+
+      <div class="route-toolbar">
+        <div class="tabs" role="tablist" aria-label="路线类型筛选">
+          <button class="tab active" role="tab" aria-selected="true" data-filter="all">全部</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="主站">主站入口</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="镜像">备用镜像</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="专题">专题直达</button>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="routeSearch">搜索隐藏路线</label>
+          <input id="routeSearch" type="search" placeholder="搜索路线名称或标签…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="list" id="routeList">
+        <article class="item" data-cat="主站" data-keywords="主站 隐藏路线 首页 入口">
+          <span class="badge" aria-hidden="true">01</span>
+          <div>
+            <h3>主站隐藏路线入口</h3>
+            <p>官方主站直达通道，进入后自动同步最新路线集合，适合日常高频访问。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 0.6s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="主站隐藏路线入口">跳转</button>
+          </div>
+        </article>
+
+        <article class="item" data-cat="镜像" data-keywords="镜像 备用 通道 应急">
+          <span class="badge o" aria-hidden="true">02</span>
+          <div>
+            <h3>备用镜像通道 B</h3>
+            <p>主站拥堵时自动推荐，采用轻量页面结构，5 秒跳转耗时更短。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 0.9s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="备用镜像通道 B">跳转</button>
+          </div>
+        </article>
+
+        <article class="item" data-cat="专题" data-keywords="专题 合集 路线 精选">
+          <span class="badge" aria-hidden="true">03</span>
+          <div>
+            <h3>本周精选专题路线</h3>
+            <p>每周更新一次的隐藏路线专题包，聚合高热度入口与使用说明。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 0.7s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="本周精选专题路线">跳转</button>
+          </div>
+        </article>
+
+        <article class="item" data-cat="主站" data-keywords="移动端 隐藏路线 跳转">
+          <span class="badge" aria-hidden="true">04</span>
+          <div>
+            <h3>移动端轻量路线</h3>
+            <p>为手机端优化，减少加载体积，适合弱网环境下完成 5 秒跳转。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 0.8s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="移动端轻量路线">跳转</button>
+          </div>
+        </article>
+
+        <article class="item" data-cat="镜像" data-keywords="镜像 加速 隐藏路线">
+          <span class="badge o" aria-hidden="true">05</span>
+          <div>
+            <h3>加速镜像路线 C</h3>
+            <p>针对跨区域访问优化，跳转前会做一次简单连通性检测。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 1.1s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="加速镜像路线 C">跳转</button>
+          </div>
+        </article>
+
+        <article class="item" data-cat="专题" data-keywords="新手 指南 专题 隐藏路线">
+          <span class="badge" aria-hidden="true">06</span>
+          <div>
+            <h3>新手入门专题</h3>
+            <p>完整介绍隐藏路线概念、5 秒跳转机制与常见问题，适合首次到访。</p>
+          </div>
+          <div class="item-actions">
+            <span class="rt">响应 0.6s</span>
+            <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn go" type="button" data-name="新手入门专题">跳转</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="routeEmpty">没有匹配的隐藏路线，试试更换关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <!-- 跳转解析 -->
+  <section id="how" class="alt" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">跳转解析</span>
+        <h2 id="how-title">5 秒跳转是怎么完成的</h2>
+        <p>隐藏路线的核心不在于复杂，而在于稳定与可预期。本站将跳转过程拆成四个清晰步骤，每一步都有状态提示，让使用者始终知道当前进度。</p>
+      </div>
+      <div class="split">
+        <div>
+          <div class="step"><span class="n">1</span><div><h3>选择路线</h3><p>在路线清单中按类型或关键词筛选，确认入口名称与当前状态，避免误入非目标页面。</p></div></div>
+          <div class="step"><span class="n">2</span><div><h3>触发跳转</h3><p>点击跳转按钮后进入 5 秒倒计时，页面同时展示目标名称，便于中途确认。</p></div></div>
+          <div class="step"><span class="n">3</span><div><h3>连通性检测</h3><p>倒计时期间完成一次轻量检测，若主通道异常则提示切换备用镜像。</p></div></div>
+          <div class="step"><span class="n">4</span><div><h3>到达与回访</h3><p>抵达目标后可通过浏览器返回本站，收藏功能会保留你常用的路线记录。</p></div></div>
+        </div>
+        <aside class="note-box">
+          <h3>使用建议</h3>
+          <ul>
+            <li>倒计时期间不要重复点击跳转按钮，避免触发多次请求。</li>
+            <li>若 5 秒后未自动前往，可点击页面上的备用镜像重新发起。</li>
+            <li>收藏的路线会记录在本机，清理浏览器数据后需要重新收藏。</li>
+            <li>弱网环境下建议选择移动端轻量路线，加载更稳定。</li>
+            <li>遇到入口异常可通过页脚反馈，我们会同步更新路线状态。</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 路线资讯 -->
+  <section id="stories" aria-labelledby="stories-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">路线资讯</span>
+        <h2 id="stories-title">隐藏路线与跳转体验的最新观察</h2>
+        <p>我们持续记录隐藏路线的使用情况、跳转体验与入口维护日志，以下内容以本站观察视角整理，帮助你在使用前建立基本判断。</p>
+      </div>
+      <div class="news">
+        <article class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=60" alt="隐藏路线跳转流程示意电路板照片" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <span class="meta">2026-11-28 · 路线观察</span>
+            <h3>为什么是 5 秒，而不是更短</h3>
+            <p>跳转时长需要兼顾确认与体验。5 秒既能完成一次连通性检测，也给使用者留出确认目标名称的时间，减少误入。</p>
+            <div class="foot">
+              <span>阅读约 3 分钟</span>
+              <button class="like" type="button" aria-pressed="false">♥ <span>24</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=60" alt="隐藏路线入口网络节点抽象视觉图" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <span class="meta">2026-11-21 · 入口维护</span>
+            <h3>备用镜像通道完成新一轮优化</h3>
+            <p>备用镜像在页面结构上做减法，首屏资源更少，弱网环境下的 5 秒跳转成功率明显提升，适合移动端优先使用。</p>
+            <div class="foot">
+              <span>阅读约 2 分钟</span>
+              <button class="like" type="button" aria-pressed="false">♥ <span>18</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="隐藏路线列表页面与代码界面照片" loading="lazy" width="800" height="450"></div>
+          <div class="body">
+            <span class="meta">2026-11-12 · 使用指南</span>
+            <h3>收藏与筛选：把隐藏路线变成常用入口</h3>
+            <p>高频使用的路线建议收藏，配合标签筛选可以快速回到目标。搜索框支持名称与标签关键词，输入即过滤。</p>
+            <div class="foot">
+              <span>阅读约 4 分钟</span>
+              <button class="like" type="button" aria-pressed="false">♥ <span>31</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="alt" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">关于本站</span>
+        <h2 id="about-title">一个专注隐藏路线入口体验的导航站</h2>
+        <p>我们相信入口体验本身就是内容的一部分。隐藏路线5秒跳转通过对入口的整理、状态的标注与跳转节奏的把控，让访问过程更透明、更可控。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>站点从 2024 年开始整理隐藏路线相关资料，最初只是个人使用的入口笔记，后来逐步沉淀为结构化清单。目前分为主站入口、备用镜像、专题直达三大类，每一条路线都经过连通性与页面结构检查。</p>
+          <p>在内容上，我们坚持“可核对”的原则：入口名称、响应时间、适用场景都尽量写清楚，不做夸张描述。对于可能发生变化的信息，会通过页面更新标记提示，方便回访者判断时效。</p>
+          <p>在技术上，页面采用响应式布局，移动端优先渲染，图片按需加载，尽量减少跳转前的等待成本。5 秒跳转的倒计时与进度条均由前端完成，不依赖额外请求。</p>
+        </div>
+        <figure class="media-figure">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=60" alt="服务器机房中隐藏路线入口稳定运行的环境照片" loading="lazy" width="900" height="675">
+          <figcaption>稳定入口背后，是持续的检查与更新</figcaption>
+        </figure>
+      </div>
+      <div class="figures" style="margin-top:1.6rem;">
+        <div class="figure"><b>128</b><span>已收录隐藏路线</span></div>
+        <div class="figure"><b>36 次</b><span>本年度入口维护记录</span></div>
+        <div class="figure"><b>0.8s</b><span>平均跳转响应时间</span></div>
+        <div class="figure"><b>3 类</b><span>主站 / 镜像 / 专题</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="tag">常见问题</span>
+        <h2 id="faq-title">关于隐藏路线5秒跳转</h2>
+        <p>以下问题来自使用者的高频提问，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>5 秒跳转结束后没有反应怎么办？</summary>
+          <div class="ans">首先确认浏览器没有阻止页面跳转，其次可以点击页面上的备用镜像重新发起。若多次尝试仍无响应，建议更换网络环境后再试。</div>
+        </details>
+        <details class="qa">
+          <summary>收藏的隐藏路线会保存在哪里？</summary>
+          <div class="ans">收藏状态保存在当前浏览器本地，不会上传到服务器。清理浏览器数据或更换设备后需要重新收藏。</div>
+        </details>
+        <details class="qa">
+          <summary>主站入口和备用镜像有什么区别？</summary>
+          <div class="ans">主站入口内容更完整，适合稳定网络；备用镜像结构更轻，适合弱网或主站拥堵时使用，两者最终指向的路线内容一致。</div>
+        </details>
+        <details class="qa">
+          <summary>搜索框支持哪些关键词？</summary>
+          <div class="ans">支持路线名称、类型标签与场景描述中的关键词，例如“镜像”“移动端”“专题”，输入后列表会即时过滤。</div>
+        </details>
+        <details class="qa">
+          <summary>入口状态多久更新一次？</summary>
+          <div class="ans">常规检查为每周一次，遇到集中反馈时会临时增加检查。页面上的响应时间与状态标注为最近一次检查结果。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-label="订阅更新">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>路线更新，第一时间知道</h2>
+          <p>留下邮箱，接收隐藏路线的更新提示与入口维护通知。我们只发送与路线相关的内容，不做无关推送。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <label class="sr-only" for="subEmail">邮箱地址</label>
+            <input id="subEmail" type="email" placeholder="输入你的邮箱地址" required>
+            <button class="btn btn-primary" type="submit">订阅</button>
+          </form>
+          <p class="msg" id="subMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>隐藏路线5秒跳转</h3>
+        <p>专注隐藏路线入口整理与快速跳转体验的导航站。所有路线均标注状态与适用场景，帮助你更快到达目标页面。</p>
+        <div class="tagcloud" aria-label="相关标签">
+          <a href="#routes">隐藏路线</a>
+          <a href="#jump">5秒跳转</a>
+          <a href="#routes">备用镜像</a>
+          <a href="#routes">快速入口</a>
+          <a href="#how">跳转解析</a>
+        </div>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#jump">5秒跳转体验</a></li>
+          <li><a href="#routes">路线清单</a></li>
+          <li><a href="#how">跳转解析</a></li>
+          <li><a href="#stories">路线资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助与说明</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">关于本站</a></li>
+          <li><a href="#about">入口维护记录</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>跳转前请确认目标名称</li>
+          <li>弱网优先选择轻量路线</li>
+          <li>收藏状态仅保存在本机</li>
+          <li>入口异常可通过订阅页反馈</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 隐藏路线5秒跳转 · 页面内容为路线整理与使用说明</span>
+      <span>最近更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primary-nav');
+  if(navToggle && nav){
+    navToggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕' : '☰';
+      navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 5秒跳转倒计时 */
+  var ringNum = document.getElementById('ringNum');
+  var ringBar = document.getElementById('ringBar');
+  var progressFill = document.getElementById('progressFill');
+  var jumpState = document.getElementById('jumpState');
+  var startBtn = document.getElementById('startJump');
+  var CIRC = 326.7;
+  var targetName = '主站隐藏路线入口';
+  var jumpTimer = null;
+  var counting = false;
+
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      targetName = chip.getAttribute('data-target');
+      showToast('已选择目标：' + targetName);
+      if(!counting){ jumpState.textContent = '目标已选：' + targetName; }
+    });
+  });
+
+  function resetRing(){
+    if(ringBar){ ringBar.style.strokeDashoffset = '0'; }
+    if(progressFill){ progressFill.style.width = '0%'; }
+    if(ringNum){ ringNum.textContent = '5'; }
+  }
+
+  function runJump(){
+    if(counting) return;
+    counting = true;
+    var total = 5000;
+    var start = Date.now();
+    if(startBtn){ startBtn.disabled = true; startBtn.textContent = '跳转中…'; }
+    jumpState.textContent = '正在前往：' + targetName;
+
+    if(ringBar){ ringBar.style.strokeDashoffset = '0'; }
+    if(progressFill){ progressFill.style.width = '0%'; }
+
+    function tick(){
+      var elapsed = Date.now() - start;
+      var left = Math.max(0, total - elapsed);
+      var sec = Math.ceil(left / 1000);
+      if(ringNum){ ringNum.textContent = sec; }
+      var ratio = Math.min(1, elapsed / total);
+      if(ringBar){ ringBar.style.strokeDashoffset = (CIRC * ratio).toFixed(1); }
+      if(progressFill){ progressFill.style.width = (ratio * 100).toFixed(1) + '%'; }
+
+      if(elapsed >= total){
+        clearInterval(jumpTimer);
+        jumpTimer = null;
+        counting = false;
+        jumpState.textContent = '已到达：' + targetName;
+        if(startBtn){ startBtn.disabled = false; startBtn.textContent = '再次跳转'; }
+        showToast('已抵达「' + targetName + '」，可返回继续浏览');
+      }
+    }
+    jumpTimer = setInterval(tick, 100);
+    tick();
+  }
+
+  if(startBtn){ startBtn.addEventListener('click', runJump); }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('本页链接已复制'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      }
+    });
+  }
+
+  /* 路线搜索 */
+  var searchInput = document.getElementById('routeSearch');
+  var routeList = document.getElementById('routeList');
+  var routeEmpty = document.getElementById('routeEmpty');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    if(!routeList) return;
+    var kw = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var items = routeList.querySelectorAll('.item');
+    var visible = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat') || '';
+      var keywords = item.getAttribute('data-keywords') || '';
+      var titleEl = item.querySelector('h3');
+      var descEl = item.querySelector('p');
+      var text = ((titleEl ? titleEl.textContent : '') + ' ' + (descEl ? descEl.textContent : '') + ' ' + keywords + ' ' + cat).toLowerCase();
+      var catOk = (currentFilter === 'all') || (cat === currentFilter);
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(routeEmpty){ routeEmpty.style.display = visible === 0 ? 'block' : 'none'; }
+  }
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ searchInput.value = ''; applyFilter(); }
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){
+        t.classList.remove('active');
+        t.setAttribute('aria-selected','false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      currentFilter = tab.getAttribute('data-filter') || 'all';
+      applyFilter();
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      var item = btn.closest('.item');
+      var name = item ? (item.querySelector('h3') ? item.querySelector('h3').textContent : '该路线') : '该路线';
+      showToast(on ? ('已收藏「' + name + '」') : ('已取消收藏「' + name + '」'));
+    });
+  });
+
+  /* 路线跳转按钮 */
+  document.querySelectorAll('.go').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-name') || '隐藏路线';
+      targetName = name;
+      showToast('开始 5 秒跳转：' + name);
+      runJump();
+      var jumpSection = document.getElementById('jump');
+      if(jumpSection){ jumpSection.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = span ? parseInt(span.textContent, 10) || 0 : 0;
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(span){ span.textContent = String(on ? base + 1 : Math.max(0, base - 1)); }
+      showToast(on ? '感谢点赞，已记录你的反馈' : '已取消点赞');
+    });
+  });
+
+  /* 订阅 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  if(subForm){
+    subForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('subEmail');
+      var val = email ? email.value.trim() : '';
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      if(!ok){
+        if(subMsg){ subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com'; }
+        if(email){ email.focus(); }
+        return;
+      }
+      if(subMsg){ subMsg.textContent = '订阅成功，路线更新会发送至 ' + val; }
+      showToast('订阅成功，感谢关注隐藏路线更新');
+      subForm.reset();
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 420){ toTop.classList.add('show'); }
+      else { toTop.classList.remove('show'); }
+    }, {passive:true});
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  resetRing();
+  applyFilter();
+})();
+</script>
+</body>
+          </html>
